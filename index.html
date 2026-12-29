@@ -135,7 +135,10 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
 </div></section>
 <footer><div class="w"><p><span class="rond">50</span> Joslin 50, jeux vidéo en libre accès</p><a href="#accueil">Revenir en haut</a></div></footer>
 
-<script src="jeux.js"></script>
+<script>
+/* Le numéro change chaque minute : une modification de jeux.js se voit tout de suite, sans vider le cache. */
+document.write('<script src="jeux.js?' + Math.floor(Date.now() / 60000) + '"><\/script>');
+</script>
 <script>
 {
   const $ = i => document.getElementById(i), J = window.JEUX || [];
