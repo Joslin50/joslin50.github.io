@@ -87,7 +87,8 @@ a{color:inherit}video,img{display:block;width:100%}
 .prendre h3{font-size:38px}
 .prendre p{margin-top:4px;font-weight:600}
 .prendre .btn{width:100%;min-height:60px;font-size:20px;margin-top:18px;background:var(--s);color:var(--a)}
-.btn.off{cursor:default;opacity:.82}
+.btn.off{cursor:default;opacity:.82}.btn:disabled{cursor:progress}
+.vers .btn{background:none;color:inherit}
 .prendre small{display:block;font-size:15px;line-height:1.45;margin-top:12px}
 .vues{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px}
 .vues figure{flex:0 0 min(82%,500px);scroll-snap-align:start}
@@ -129,6 +130,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <li><b>Extrais tout le dossier</b>Clic droit sur le zip, puis «&nbsp;Extraire tout&nbsp;». Ne lance pas le jeu depuis le zip.</li>
     <li><b>Lance le fichier .exe</b>Il porte le nom du jeu. Pour jouer à plusieurs, ouvre Steam avant.</li>
   </ol>
+  <p class="bleu">Garde la page ouverte pendant le téléchargement de Fluppy Industry's : le bouton affiche l'avancée, puis le zip s'enregistre.</p>
   <p class="bleu">Windows peut afficher «&nbsp;Windows a protégé votre ordinateur&nbsp;», parce que le jeu est fait maison et n'est pas signé. Clique sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;». Fais-le seulement pour un zip téléchargé ici.</p>
 </div></section>
 <footer><div class="w"><p><span class="rond">50</span> Joslin 50, développeur de jeux vidéo avec IA</p><a href="#accueil">Revenir en haut</a></div></footer>
@@ -141,7 +143,11 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
   const style = j => `--f:${e(j.fond)};--t:${e(j.texte)};--a:${e(j.accent)};--s:${e(j.surAccent)};--p:'${e(j.police)}','Barlow Condensed',sans-serif;--g:${j.police === 'Barlow Condensed' ? 800 : 400};--z:${j.police === 'Jersey 15' ? 1.25 : 1}`;
   const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>';
-  const lien = (v, j, mot) => /^https:\/\//.test(v.lien)
+  const ici = location.hostname.endsWith('github.io') || location.hostname === 'localhost';
+  const lien = (v, j, mot) => v.morceaux ? (ici
+      ? `<button type="button" class="btn colle" data-v="${e(j.id)}/${j.versions.indexOf(v)}" aria-label="Télécharger ${e(j.nom)}, ${e(v.nom)}">${mot}</button>`
+      : `<a class="btn" href="https://joslin50.github.io/#${e(j.id)}">${mot}</a>`)
+    : /^https:\/\//.test(v.lien)
     ? `<a class="btn" href="${e(v.lien)}" aria-label="Télécharger ${e(j.nom)}, ${e(v.nom)}">${mot}</a>`
     : '<span class="btn off">Lien bientôt en ligne</span>';
 
@@ -175,6 +181,29 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
   films.forEach(f => { const v = f.querySelector('video'); f.querySelector('button').onclick = () => lance(f);
     v.onplay = () => films.forEach(o => { if (o !== f) o.querySelector('video').pause(); }); });
   document.querySelectorAll('.carte').forEach(c => c.onclick = () => lance($(c.dataset.jeu).querySelector('.film')));
+
+  // Un gros jeu arrive en plusieurs morceaux : on les recolle en un seul zip, puis on l'enregistre.
+  const local = u => location.hostname === 'localhost' ? new URL(u).pathname.slice(1) : u;
+  document.querySelectorAll('.colle').forEach(b => { const mot = b.textContent; b.onclick = async () => {
+    const [id, n] = b.dataset.v.split('/'), v = J.find(j => j.id === id).versions[n], tous = document.querySelectorAll(`[data-v="${b.dataset.v}"]`);
+    const dit = t => tous.forEach(x => { x.textContent = t; }), fige = o => tous.forEach(x => { x.disabled = o; });
+    fige(true); dit('Téléchargement, 0 %');
+    try {
+      const bouts = []; let recu = 0, vu = 0;
+      for (const u of v.morceaux) {
+        const rep = await fetch(local(u)); if (!rep.ok) throw new Error(rep.status);
+        const lit = rep.body.getReader(), m = [];
+        for (;;) { const { done, value } = await lit.read(); if (done) break; m.push(value); recu += value.length;
+          const pc = Math.min(99, Math.floor(recu / v.octets * 100)); if (pc !== vu) { vu = pc; dit(`Téléchargement, ${pc} %`); } }
+        bouts.push(new Blob(m));
+      }
+      const zip = new Blob(bouts, { type: 'application/zip' });
+      if (zip.size !== v.octets) throw new Error('taille');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(zip); a.download = v.fichier; document.body.append(a); a.click(); a.remove();
+      setTimeout(() => URL.revokeObjectURL(a.href), 120000);
+      dit('Terminé, regarde tes téléchargements'); setTimeout(() => { dit(mot); fige(false); }, 8000);
+    } catch (x) { dit('Raté, clique pour réessayer'); fige(false); }
+  }; });
 
   // Les boucles muettes de l'accueil s'arrêtent quand on ne les voit plus.
   if (!calme) { const vue = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) x.target.play().catch(() => {}); else x.target.pause(); }));

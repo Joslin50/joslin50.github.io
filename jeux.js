@@ -12,7 +12,14 @@
    Nouveau jeu :
      copie tout un jeu, de { id: ... } jusqu'à  },  et change les textes.
 
-   Un lien vide ("") affiche « Lien bientôt en ligne ».
+   Les zips sont dans le dossier « telechargements » du site.
+     « lien » peut aussi être n'importe quelle adresse https (Google Drive,
+     itch.io, GitHub Releases...).
+     Un lien vide ("") affiche « Lien bientôt en ligne ».
+
+   Un zip de plus de 100 Mo est refusé par GitHub : il est découpé en
+     « morceaux », que le bouton recolle en un seul zip (« fichier » est
+     son nom, « octets » sa taille exacte).
    ============================================================ */
 
 window.JEUX = [
@@ -39,11 +46,11 @@ window.JEUX = [
       ["media/factory-desert.jpg", "Une autre carte, dans le désert"]
     ],
     versions: [
-      { nom: "Version 4", date: "29 décembre 2026", taille: "63 Mo", note: "", lien: "" },
-      { nom: "Version 3", date: "28 décembre 2026, 23 h 39", taille: "63 Mo", note: "", lien: "" },
-      { nom: "Version 2.1", date: "28 décembre 2026, 22 h 49", taille: "63 Mo", note: "Joue aussi avec la version 2", lien: "" },
-      { nom: "Version 2", date: "28 décembre 2026, 22 h 29", taille: "63 Mo", note: "Joue aussi avec la version 2.1", lien: "" },
-      { nom: "Version 1", date: "28 décembre 2026, 20 h 21", taille: "45 Mo", note: "La toute première partagée", lien: "" }
+      { nom: "Version 4", date: "29 décembre 2026", taille: "63 Mo", note: "", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v4.zip" },
+      { nom: "Version 3", date: "28 décembre 2026, 23 h 39", taille: "63 Mo", note: "", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v3.zip" },
+      { nom: "Version 2.1", date: "28 décembre 2026, 22 h 49", taille: "63 Mo", note: "Joue aussi avec la version 2", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v2.1.zip" },
+      { nom: "Version 2", date: "28 décembre 2026, 22 h 29", taille: "63 Mo", note: "Joue aussi avec la version 2.1", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v2.zip" },
+      { nom: "Version 1", date: "28 décembre 2026, 20 h 21", taille: "45 Mo", note: "La toute première partagée", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v1.zip" }
     ],
     reprise: "Ton ami est resté sur une ancienne version ? Prenez tous les deux la même ici, et la partie s'ouvre. Ton grade reste sur ton PC, même si tu changes de version.",
     aPlusieurs: [
@@ -76,7 +83,9 @@ window.JEUX = [
       ["media/fluppy-neige.jpg", "Une avalanche en pleine mission"]
     ],
     versions: [
-      { nom: "Version 4", date: "29 décembre 2026", taille: "243 Mo", note: "", lien: "" }
+      { nom: "Version 4", date: "29 décembre 2026", taille: "243 Mo", note: "", lien: "",
+        fichier: "Fluppy-Industrys-v4.zip", octets: 243376465,
+        morceaux: ["Fluppy-Industrys-v4.partie0.bin", "Fluppy-Industrys-v4.partie1.bin", "Fluppy-Industrys-v4.partie2.bin"].map(m => "https://joslin50.github.io/telechargements/" + m) }
     ],
     reprise: "Ta progression est enregistrée sur ton PC, pas dans le dossier du jeu. Tu peux donc installer une nouvelle version et retrouver tes âmes. Pour jouer ensemble, tout le monde doit avoir la même version.",
     aPlusieurs: [
