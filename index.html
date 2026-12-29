@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Joslin 50, jeux vidéo</title>
+<meta name="claude:search" content="Page de Joslin 50, développeur de jeux vidéo avec IA. Elle présente ses jeux PC avec le dernier trailer de chacun, des images, les règles pour jouer à plusieurs et toutes les versions à télécharger, la dernière mise en avant. Portfolio de jeux, site de téléchargement.">
+<meta name="description" content="Joslin 50, développeur de jeux vidéo avec IA. Trailers et téléchargement de toutes les versions.">
+<meta property="og:title" content="Joslin 50, développeur de jeux vidéo avec IA">
+<meta property="og:description" content="Regarde les trailers et télécharge les jeux.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://joslin50.github.io/">
+<meta property="og:image" content="https://joslin50.github.io/media/factory-bataille.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%23d8232a'/%3E%3Ccircle cx='32' cy='32' r='22' fill='%23fff'/%3E%3Ctext x='32' y='41' font-family='Arial' font-weight='bold' font-size='25' text-anchor='middle' fill='%231d1016'%3E50%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:'Barlow';font-weight:400;font-display:swap;src:url(polices/barlow-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:600;font-display:swap;src:url(polices/barlow-latin-600-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(polices/barlow-latin-700-normal.woff2) format('woff2')}
+@font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(polices/barlow-condensed-latin-800-normal.woff2) format('woff2')}
+@font-face{font-family:'Jersey 15';font-weight:400;font-display:swap;src:url(polices/jersey-15-latin-400-normal.woff2) format('woff2')}
+/* Orange des deux jeux en ouverture, puis chaque jeu apporte sa couleur de fond (voir jeux.js). */
+:root{color-scheme:light;--or:#ff7f1f;--ink:#1d1016;--clair:#fff6ec;--rouge:#d8232a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--or);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ol,ul,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;line-height:1.05;text-wrap:balance}
+h3{font-size:30px}
+a{color:inherit}video,img{display:block;width:100%}
+.w{max-width:1272px;margin:auto;padding-inline:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:8px 20px;border:0;border-radius:8px;font:700 17px/1.2 Barlow,sans-serif;text-decoration:none;cursor:pointer;text-align:center}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:9;background:var(--ink);color:var(--clair)}
+.nav .w{display:flex;align-items:center;gap:6px 22px;min-height:56px;overflow-x:auto}
+.nav a{flex:none;display:flex;align-items:center;gap:9px;min-height:44px;text-decoration:none;font-weight:600}
+.nav a:hover{text-decoration:underline;text-underline-offset:5px}
+.nav img{width:28px;height:28px;border-radius:6px}
+.nav .fin{margin-left:auto}
+.rond{display:inline-grid;place-items:center;border-radius:50%;background:#fff;color:var(--ink);border:.17em solid var(--rouge);width:1.62em;height:1.62em;font:800 1em/1 "Barlow Condensed",sans-serif}
+.tete{padding:26px 0 34px}
+.tete .haut{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 32px;margin-bottom:22px}
+.tete h1{display:flex;align-items:center;gap:.22em;font-size:52px}
+.tete h1 .rond{font-size:.86em}
+.tete p{font-size:20px;line-height:1.35;font-weight:600;max-width:30em}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.carte{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;height:clamp(250px,calc(100vh - 262px),600px)}
+.carte video{flex:1 1 0;min-height:0;object-fit:cover}
+.carte .bas{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;background:var(--f);color:var(--t)}
+.carte h2{font-family:var(--p);font-weight:var(--g,800);font-size:calc(36px*var(--z,1))}
+.carte:hover .btn{text-decoration:underline;text-underline-offset:4px}
+@media(max-width:940px){.carte{height:auto}.carte video{flex:none;height:auto;aspect-ratio:16/9}}
+@media(max-width:600px){.tete h1{font-size:46px}.carte h2{font-size:calc(32px*var(--z,1))}.carte .btn{width:100%}}
+</style>
+<nav class="nav" aria-label="Les jeux"><div class="w" id="menu"><a href="#accueil" aria-label="Joslin 50, accueil"><span class="rond">50</span></a></div></nav>
+<header class="tete" id="accueil"><div class="w">
+  <div class="haut">
+    <h1>Joslin <span class="rond">50</span></h1>
+    <p>Développeur de jeux vidéo avec IA. Regarde les trailers, télécharge, et joue avec tes amis.</p>
+  </div>
+  <div class="cartes" id="cartes"></div>
+</div></header>
+
+<style>
+.jeu{background:var(--f);color:var(--t);padding:52px 0 60px}
+.jeu .titre{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:6px 32px;margin-bottom:20px}
+.jeu h2{font-family:var(--p);font-weight:var(--g,800);font-size:calc(52px*var(--z,1))}
+.jeu .titre p{font-size:21px;font-weight:600;line-height:1.3}
+.film{position:relative;border-radius:14px;overflow:hidden;background:#000}
+.film video{aspect-ratio:16/9;background:#000}
+.film button{position:absolute;inset:0;width:100%;border:0;background:none;color:#fff;cursor:pointer;display:flex;align-items:end;padding:20px}
+.film button span{display:flex;align-items:center;gap:12px;background:var(--a);color:var(--s);border-radius:10px;padding:12px 22px 12px 16px;font:700 19px/1.2 Barlow,sans-serif}
+.film button:hover span{text-decoration:underline;text-underline-offset:4px}
+.film svg{width:30px;height:30px;fill:currentColor;flex:none}
+.infos{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:28px 44px;margin-top:28px;align-items:start}
+.infos .txt p+p{margin-top:14px}.infos .txt p{max-width:64ch;font-size:18px}
+.chiffres{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 20px;margin-top:26px}
+.chiffres dt{font:400 44px/1 var(--p);font-weight:var(--g,800)}
+.chiffres dd{line-height:1.3;font-weight:600}
+.prendre{background:var(--a);color:var(--s);border-radius:14px;padding:24px}
+.prendre h3{font-size:38px}
+.prendre p{margin-top:4px;font-weight:600}
+.prendre .btn{width:100%;min-height:60px;font-size:20px;margin-top:18px;background:var(--s);color:var(--a)}
+.btn.off{cursor:default;opacity:.82}
+.prendre small{display:block;font-size:15px;line-height:1.45;margin-top:12px}
+.vues{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:36px;padding-bottom:12px}
+.vues figure{flex:0 0 min(82%,500px);scroll-snap-align:start}
+.vues img{aspect-ratio:16/9;object-fit:cover;border-radius:10px}
+.vues figcaption{margin-top:8px;font-weight:600}
+.pied{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:36px 44px;margin-top:36px}
+.pied h3{margin-bottom:12px}
+.vers{list-style:none;border-top:2px solid}
+.vers li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:center;padding:12px 0;border-bottom:1px solid}
+.vers b{font-size:19px}.vers i{font-style:normal;background:var(--a);color:var(--s);border-radius:5px;padding:2px 9px;font-size:14px;font-weight:700;margin-left:8px;white-space:nowrap}
+.vers span{display:block;font-size:15.5px;line-height:1.4}
+.vers .btn{border:2px solid;font-size:16px;min-height:44px;padding:6px 16px}
+.pied ol.pas{padding-left:1.3em}.pied ol.pas li{padding-left:.3em}.pied ol.pas li+li{margin-top:8px}
+.pied .rep{margin-bottom:30px}
+@media(max-width:900px){.infos,.pied{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.jeu{padding:38px 0 44px}.jeu h2{font-size:calc(42px*var(--z,1))}.chiffres{grid-template-columns:1fr 1fr}.film button{padding:10px}.film button span{font-size:16px;padding:8px 14px 8px 10px}.vers li{grid-template-columns:minmax(0,1fr)}.vers .btn{width:100%;margin-top:6px}}
+</style>
+<main id="jeux"></main>
+
+<style>
+.aide{background:#fff;padding:52px 0 56px}
+.aide h2{font-size:44px;margin-bottom:24px}
+.aide ol{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:n}
+.aide li{background:var(--or);border-radius:14px;padding:20px 22px;counter-increment:n}
+.aide li::before{content:counter(n);font:800 56px/1 "Barlow Condensed",sans-serif;display:block}
+.aide li b{display:block;font-size:21px;line-height:1.25;margin:6px 0 4px}
+.aide .bleu{margin-top:24px;max-width:72ch}
+footer{background:var(--ink);color:var(--clair);padding:30px 0 36px}
+footer .w{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px}
+footer .rond{font-size:22px}
+footer p{display:flex;align-items:center;gap:12px;font-weight:600}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:760px){.aide ol{grid-template-columns:minmax(0,1fr)}.aide h2{font-size:38px}}
+</style>
+<section class="aide" id="installer"><div class="w">
+  <h2>Installer un jeu sur ton PC Windows</h2>
+  <ol>
+    <li><b>Télécharge le zip</b>La version la plus récente est toujours le gros bouton en haut du jeu.</li>
+    <li><b>Extrais tout le dossier</b>Clic droit sur le zip, puis «&nbsp;Extraire tout&nbsp;». Ne lance pas le jeu depuis le zip.</li>
+    <li><b>Lance le fichier .exe</b>Il porte le nom du jeu. Pour jouer à plusieurs, ouvre Steam avant.</li>
+  </ol>
+  <p class="bleu">Windows peut afficher «&nbsp;Windows a protégé votre ordinateur&nbsp;», parce que le jeu est fait maison et n'est pas signé. Clique sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;». Fais-le seulement pour un zip téléchargé ici.</p>
+</div></section>
+<footer><div class="w"><p><span class="rond">50</span> Joslin 50, développeur de jeux vidéo avec IA</p><a href="#accueil">Revenir en haut</a></div></footer>
+
+<script src="jeux.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), J = window.JEUX || [];
+  const e = s => String(s ?? '').replace(/« /g, '«\u00a0').replace(/ ([»?:;!])/g, '\u00a0$1').replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
+  const calme = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const style = j => `--f:${e(j.fond)};--t:${e(j.texte)};--a:${e(j.accent)};--s:${e(j.surAccent)};--p:'${e(j.police)}','Barlow Condensed',sans-serif;--g:${j.police === 'Barlow Condensed' ? 800 : 400};--z:${j.police === 'Jersey 15' ? 1.25 : 1}`;
+  const fleche = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l15-8.5z"/></svg>';
+  const lien = (v, j, mot) => /^https:\/\//.test(v.lien)
+    ? `<a class="btn" href="${e(v.lien)}" aria-label="Télécharger ${e(j.nom)}, ${e(v.nom)}">${mot}</a>`
+    : '<span class="btn off">Lien bientôt en ligne</span>';
+
+  $('menu').insertAdjacentHTML('beforeend', J.map(j => `<a href="#${e(j.id)}"><img src="${e(j.icone)}" alt="">${e(j.nom)}</a>`).join('') + '<a class="fin" href="#installer">Installer</a>');
+
+  $('cartes').innerHTML = J.map(j => `<a class="carte" href="#${e(j.id)}" data-jeu="${e(j.id)}" style="${style(j)}">
+    <video src="${e(j.boucle)}" poster="${e(j.couverture)}" muted loop playsinline ${calme ? '' : 'autoplay'} aria-hidden="true"></video>
+    <div class="bas"><h2>${e(j.nom)}</h2><span class="btn" style="background:var(--a);color:var(--s)">Voir le trailer</span></div></a>`).join('');
+
+  $('jeux').innerHTML = J.map(j => { const d = j.versions[0]; return `<section class="jeu" id="${e(j.id)}" style="${style(j)}"><div class="w">
+    <div class="titre"><h2>${e(j.nom)}</h2><p>${e(j.accroche)}</p></div>
+    <div class="film"><video src="${e(j.trailer)}" poster="${e(j.affiche)}" preload="none" playsinline></video>
+      <button type="button" aria-label="Lancer le trailer de ${e(j.nom)}"><span>${fleche}Lancer le dernier trailer</span></button></div>
+    <div class="infos">
+      <div class="txt">${j.description.map(p => `<p>${e(p)}</p>`).join('')}
+        <dl class="chiffres">${j.chiffres.map(c => `<div><dt>${e(c[0])}</dt><dd>${e(c[1])}</dd></div>`).join('')}</dl></div>
+      <div class="prendre"><h3>${e(d.nom)}</h3><p>Dernière version, ${e(d.date)}</p>${lien(d, j, 'Télécharger le jeu')}
+        <small>Pour PC Windows, ${e(d.taille)}. <a href="#installer">Comment l'installer</a></small></div>
+    </div>
+    <div class="vues" tabindex="0" role="group" aria-label="Images de ${e(j.nom)}">${j.images.map(i => `<figure><img src="${e(i[0])}" alt="${e(i[1])}" loading="lazy"><figcaption>${e(i[1])}</figcaption></figure>`).join('')}</div>
+    <div class="pied">
+      <div><h3>Toutes les versions</h3><ul class="vers">${j.versions.map((v, n) => `<li><div><b>${e(v.nom)}</b>${n ? '' : '<i>La dernière</i>'}<span>${e(v.date)}, ${e(v.taille)}${v.note ? '<br>' + e(v.note) : ''}</span></div>${lien(v, j, 'Télécharger')}</li>`).join('')}</ul></div>
+      <div><div class="rep"><h3>Reprendre une partie</h3><p>${e(j.reprise)}</p></div>
+        <h3>Jouer ensemble</h3><ol class="pas">${j.aPlusieurs.map(p => `<li>${e(p)}</li>`).join('')}</ol></div>
+    </div></div></section>`; }).join('');
+
+  // Un seul trailer à la fois, avec le son, et les commandes de la vidéo une fois lancée.
+  const films = [...document.querySelectorAll('.film')];
+  const lance = f => { const v = f.querySelector('video'), b = f.querySelector('button'); b.hidden = true; b.style.display = 'none'; v.controls = true;
+    const p = v.play(); if (p) p.catch(() => { b.hidden = false; b.style.display = ''; }); };
+  films.forEach(f => { const v = f.querySelector('video'); f.querySelector('button').onclick = () => lance(f);
+    v.onplay = () => films.forEach(o => { if (o !== f) o.querySelector('video').pause(); }); });
+  document.querySelectorAll('.carte').forEach(c => c.onclick = () => lance($(c.dataset.jeu).querySelector('.film')));
+
+  // Les boucles muettes de l'accueil s'arrêtent quand on ne les voit plus.
+  if (!calme) { const vue = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) x.target.play().catch(() => {}); else x.target.pause(); }));
+    document.querySelectorAll('.carte video').forEach(v => vue.observe(v)); }
+  if (location.hash.length > 1) { const c = document.getElementById(location.hash.slice(1)); if (c) c.scrollIntoView(); }
+}
+</script>
+</body>
+</html>
