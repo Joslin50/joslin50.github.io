@@ -46,6 +46,7 @@ window.JEUX = [
       ["media/factory-desert.jpg", "Une autre carte, dans le désert"]
     ],
     versions: [
+      { nom: "Version 5", date: "30 décembre 2026", taille: "65 Mo", note: "Nouveau : le Cœur se déplace, quatre foreuses rares, des fusions à deux armes, et on voit d'un coup d'œil quelle usine manque de quoi", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v5.zip" },
       { nom: "Version 4", date: "29 décembre 2026", taille: "63 Mo", note: "", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v4.zip" },
       { nom: "Version 3", date: "28 décembre 2026, 23 h 39", taille: "63 Mo", note: "", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v3.zip" },
       { nom: "Version 2.1", date: "28 décembre 2026, 22 h 49", taille: "63 Mo", note: "Joue aussi avec la version 2", lien: "https://joslin50.github.io/telechargements/Factory-Never-Fall-v2.1.zip" },
