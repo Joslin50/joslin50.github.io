@@ -46,9 +46,9 @@ window.JEUX = [
       ["media/reign-donjon.jpg", "Le dernier refuge : le donjon"]
     ],
     versions: [
-      { nom: "Version 1", date: "31 décembre 2026", taille: "171 Mo", note: "La toute première partagée. Il reste des défauts, dis-les", lien: "",
-        fichier: "Reign-of-the-Lords-v1.zip", octets: 171254671,
-        morceaux: ["Reign-of-the-Lords-v1.partie0.bin", "Reign-of-the-Lords-v1.partie1.bin"].map(m => "https://joslin50.github.io/telechargements/" + m) }
+      { nom: "Version 1.1", date: "31 décembre 2026", taille: "171 Mo", note: "La première partagée. Il reste des défauts, dis-les", lien: "",
+        fichier: "Reign-of-the-Lords-v1.1.zip", octets: 171254718,
+        morceaux: ["Reign-of-the-Lords-v1.1.partie0.bin", "Reign-of-the-Lords-v1.1.partie1.bin"].map(m => "https://joslin50.github.io/telechargements/" + m) }
     ],
     reprise: "Ta partie est enregistrée sur ton PC, pas dans le dossier du jeu. Tu peux installer une nouvelle version et retrouver ton royaume.",
     aPlusieurs: [
