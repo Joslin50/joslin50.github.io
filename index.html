@@ -19,6 +19,7 @@
 @font-face{font-family:'Barlow';font-weight:700;font-display:swap;src:url(polices/barlow-latin-700-normal.woff2) format('woff2')}
 @font-face{font-family:'Barlow Condensed';font-weight:800;font-display:swap;src:url(polices/barlow-condensed-latin-800-normal.woff2) format('woff2')}
 @font-face{font-family:'Jersey 15';font-weight:400;font-display:swap;src:url(polices/jersey-15-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Uncial Antiqua';font-weight:400;font-display:swap;src:url(polices/uncial-antiqua-latin-400-normal.woff2) format('woff2')}
 /* Orange des deux jeux en ouverture, puis chaque jeu apporte sa couleur de fond (voir jeux.js). */
 :root{color-scheme:light;--or:#ff7f1f;--ink:#1d1016;--clair:#fff6ec;--rouge:#d8232a}
 *{box-sizing:border-box;min-width:0}
@@ -49,12 +50,13 @@ a{color:inherit}video,img{display:block;width:100%}
 .tete h1{display:flex;align-items:center;gap:.22em;font-size:52px}
 .tete h1 .rond{font-size:.86em}
 .tete p{font-size:20px;line-height:1.35;font-weight:600;max-width:30em}
-.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:16px}
+.cartes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,370px),1fr));gap:16px}
 .carte{display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:var(--ink);color:#fff;text-decoration:none;height:clamp(250px,calc(100vh - 262px),600px)}
 .carte video{flex:1 1 0;min-height:0;object-fit:cover}
 .carte .bas{flex:none;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:14px 18px;background:var(--f);color:var(--t)}
 .carte h2{font-family:var(--p);font-weight:var(--g,800);font-size:calc(36px*var(--z,1))}
 .carte:hover .btn{text-decoration:underline;text-underline-offset:4px}
+@media(min-width:793px) and (max-width:1190px){.carte:first-child:nth-last-child(odd){grid-column:1/-1}}
 @media(max-width:940px){.carte{height:auto}.carte video{flex:none;height:auto;aspect-ratio:16/9}}
 @media(max-width:600px){.tete h1{font-size:46px}.carte h2{font-size:calc(32px*var(--z,1))}.carte .btn{width:100%}}
 </style>
@@ -130,7 +132,7 @@ footer a{display:inline-flex;align-items:center;min-height:44px}
     <li><b>Extrais tout le dossier</b>Clic droit sur le zip, puis «&nbsp;Extraire tout&nbsp;». Ne lance pas le jeu depuis le zip.</li>
     <li><b>Lance le fichier .exe</b>Il porte le nom du jeu. Pour jouer à plusieurs, ouvre Steam avant.</li>
   </ol>
-  <p class="bleu">Garde la page ouverte pendant le téléchargement de Fluppy Industry's : le bouton affiche l'avancée, puis le zip s'enregistre.</p>
+  <p class="bleu">Garde la page ouverte pendant le téléchargement de Reign of the Lords ou de Fluppy Industry's : le bouton affiche l'avancée, puis le zip s'enregistre.</p>
   <p class="bleu">Windows peut afficher «&nbsp;Windows a protégé votre ordinateur&nbsp;», parce que le jeu est fait maison et n'est pas signé. Clique sur «&nbsp;Informations complémentaires&nbsp;», puis «&nbsp;Exécuter quand même&nbsp;». Fais-le seulement pour un zip téléchargé ici.</p>
 </div></section>
 <footer><div class="w"><p><span class="rond">50</span> Joslin 50, jeux vidéo en libre accès</p><a href="#accueil">Revenir en haut</a></div></footer>
