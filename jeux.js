@@ -35,10 +35,10 @@ window.JEUX = [
     affiche: "media/reign-charge.jpg",
     couverture: "media/reign-charge.jpg",
     description: [
-      "Tu commences avec une cabane et un titre. Assis à ta table, tu reçois tes conseillers, tu lis tes lettres, tu décides. Et quand la guerre arrive, tu te lèves et tu te bats toi-même, au milieu de tes soldats.",
+      "Tu peux partir de rien, avec deux écus et un gourdin : tu prends des petits boulots, tu recrutes, et un jour tu choisis ta terre. Ou tu commences avec une cabane et un titre. Assis à ta table, tu reçois tes conseillers, tu lis tes lettres, tu décides. Et quand la guerre arrive, tu te lèves et tu te bats toi-même, au milieu de tes soldats.",
       "Les batailles se jouent en plaine ou devant un château : échelles, bélier, trébuchet, fagots jetés dans les douves. En face, on t'attend avec de l'huile, des pierres et un grappin qui soulève ton bélier. Les murs tombent, et il reste encore le donjon."
     ],
-    chiffres: [["6", "peuples"], ["37", "troupes"], ["5", "châteaux différents"], ["6", "machines de siège"]],
+    chiffres: [["6", "peuples"], ["55", "troupes"], ["5", "châteaux différents"], ["7", "machines de siège"]],
     images: [
       ["media/reign-trone.jpg", "Un conseiller vient te parler"],
       ["media/reign-corbeau.jpg", "Le corbeau soulève le bélier"],
@@ -46,14 +46,15 @@ window.JEUX = [
       ["media/reign-donjon.jpg", "Le dernier refuge : le donjon"]
     ],
     versions: [
-      { nom: "Version 1.1", date: "31 décembre 2026", taille: "171 Mo", note: "La première partagée. Il reste des défauts, dis-les", lien: "",
-        fichier: "Reign-of-the-Lords-v1.1.zip", octets: 171254718,
-        morceaux: ["Reign-of-the-Lords-v1.1.partie0.bin", "Reign-of-the-Lords-v1.1.partie1.bin"].map(m => "https://joslin50.github.io/telechargements/" + m) }
+      { nom: "Version 1.2", date: "1er janvier 2027", taille: "174 Mo", note: "Nouveau : partir de rien avec deux écus, un registre des visites, des champions, et des galeries de bois sur les murs", lien: "",
+        fichier: "Reign-of-the-Lords-v1.2.zip", octets: 174331478,
+        morceaux: ["Reign-of-the-Lords-v1.2.partie0.bin", "Reign-of-the-Lords-v1.2.partie1.bin"].map(m => "https://joslin50.github.io/telechargements/" + m) }
     ],
     reprise: "Ta partie est enregistrée sur ton PC, pas dans le dossier du jeu. Tu peux installer une nouvelle version et retrouver ton royaume.",
     aPlusieurs: [
       "Ouvrez Steam, puis lancez le jeu. Steam affiche « Spacewar » : c'est normal.",
       "Pour un royaume à cinq trônes : « Régner avec des amis ». Pour une simple bataille : « Champ de bataille ».",
+      "Pour un duel : « Champ de bataille », puis « Arène, joute ».",
       "Celui qui héberge invite les autres par Steam, ou ils trouvent sa partie dans la liste.",
       "Tout le monde doit avoir la même version."
     ]
